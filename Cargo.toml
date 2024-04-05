@@ -1,0 +1,31 @@
+[package]
+name = "t16"
+version = "1.0.0"
+edition = "2021"
+default-run = "t16"
+
+[dependencies]
+chrono = { version = "0.4.35", features = ["alloc"] }
+clap = { version = "4.5.2", features = ["derive"] }
+hex = "0.4.3"
+serde = { version = "1.0.197", features = ["derive"] }
+
+
+[lib]
+name = "t16"
+path = "src/lib.rs"
+
+
+[[bin]]
+name = "t16"
+path = "src/cli.rs"
+
+
+[[bin]]
+name = "t16g"
+path = "src/g.rs"
+
+
+[[bin]]
+name = "t16p"
+path = "src/p.rs"

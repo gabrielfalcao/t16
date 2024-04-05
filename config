@@ -1,0 +1,16 @@
+[user]
+	name = Gabriel Falcão
+	email = gabrielteratos@gmail.com
+	signingkey =
+
+[commit]
+	gpgsign = false
+
+
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+	ignorecase = true
+	precomposeunicode = true
