@@ -1,7 +1,7 @@
 T16		:= t16
 T16G		:= t16g
 T16P		:= t16p
-INSTALL_PATH	?= $(HOME)/usr/libexec
+INSTALL_PATH	?= $(HOME)/opt/libexec
 
 
 debug release:
