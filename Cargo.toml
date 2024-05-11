@@ -8,6 +8,7 @@ default-run = "t16"
 chrono = { version = "0.4.35", features = ["alloc"] }
 clap = { version = "4.5.2", features = ["derive"] }
 hex = "0.4.3"
+regex = "1.10.4"
 serde = { version = "1.0.197", features = ["derive"] }
 
 
@@ -18,14 +19,14 @@ path = "src/lib.rs"
 
 [[bin]]
 name = "t16"
-path = "src/cli.rs"
+path = "src/cli/t16.rs"
 
 
 [[bin]]
 name = "t16g"
-path = "src/g.rs"
+path = "src/cli/g.rs"
 
 
 [[bin]]
 name = "t16p"
-path = "src/p.rs"
+path = "src/cli/p.rs"

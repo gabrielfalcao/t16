@@ -1,5 +1,18 @@
+//     .....
+//  .H8888888h.  ~-.        oe        .ue~~%u.
+//  888888888888x  `>     .@88      .d88   z88i
+// X~     `?888888hx~ ==*88888     x888E  *8888
+// '      x8.^"*88*"     88888    :8888E   ^""
+//  `-:- X8888x          88888    98888E.=tWc.
+//       488888>         88888    98888N  '888N
+//     .. `"88*          88888    98888E   8888E
+//   x88888nX"      .    88888    '8888E   8888E
+//  !"*8888888n..  :     88888     ?888E   8888"
+// '    "*88888888*      88888      "88&   888"
+//         ^"***"`    '**%%%%%%**     ""==*""
+
 use chrono::{DateTime, NaiveDate, NaiveDateTime, NaiveTime, Utc};
-use serde::{Serialize, Deserialize};
+use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
 pub struct Data {
@@ -12,7 +25,7 @@ pub struct Data {
     pub nano: u32,
 }
 
-impl <'a>std::fmt::Display for Data {
+impl<'a> std::fmt::Display for Data {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(f, "{}", hex::encode(self.with_nanosecs()))
     }
@@ -28,7 +41,8 @@ impl Data {
                 self.nano.into(),
             )
             .unwrap(),
-        ).and_utc()
+        )
+        .and_utc()
     }
     pub fn from_datetime(chrono: DateTime<Utc>) -> Data {
         let tag: u8 = chrono.format("%d").to_string().parse().unwrap();
