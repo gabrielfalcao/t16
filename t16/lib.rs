@@ -18,5 +18,5 @@ pub(crate) mod xp;
 
 pub use data::Data;
 pub use fun::{generate, parse};
-pub use t::{Generate, Parse};
+pub use t::{Generate, Parse, Dispatch};
 pub use xp::xp;

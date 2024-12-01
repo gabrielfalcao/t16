@@ -11,10 +11,8 @@
 // '    "*88888888*      88888      "88&   888"
 //         ^"***"`    '**%%%%%%**     ""==*""
 
-use clap::Parser;
-use t16::{generate, Generate};
+use t16::{Parse, Dispatch};
 
 fn main() {
-    let args = Generate::parse();
-    println!("{}", generate(args.nanoseconds, args.oneway));
+    Parse::dispatch();
 }

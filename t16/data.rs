@@ -14,7 +14,7 @@
 use chrono::{DateTime, NaiveDate, NaiveDateTime, NaiveTime, Utc};
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[derive(Clone, Copy, Serialize, Deserialize, PartialEq, PartialOrd, Ord, Eq, Hash)]
 pub struct Data {
     pub mnat: u8,
     pub min: u8,
@@ -27,20 +27,33 @@ pub struct Data {
 
 impl<'a> std::fmt::Display for Data {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        write!(f, "{}", self.to_chrono())
+    }
+}
+impl<'a> std::fmt::Debug for Data {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(f, "{}", hex::encode(self.with_nanosecs()))
     }
 }
 impl Data {
+    pub fn now() -> Data {
+        Data::from_datetime(chrono::Utc::now())
+    }
     pub fn to_chrono(&self) -> DateTime<Utc> {
         NaiveDateTime::new(
             NaiveDate::from_ymd_opt(self.yhre.into(), self.mnat.into(), self.tag.into()).unwrap(),
-            NaiveTime::from_hms_milli_opt(
+            NaiveTime::from_hms_nano_opt(
                 self.stun.into(),
                 self.min.into(),
                 self.sec.into(),
                 self.nano.into(),
             )
-            .unwrap(),
+            .or(NaiveTime::from_hms_opt(
+                self.stun.into(),
+                self.min.into(),
+                self.sec.into(),
+            ))
+            .unwrap_or_default(),
         )
         .and_utc()
     }
@@ -186,16 +199,16 @@ mod data_tests {
         let without = data.without_nanosecs();
         let with = data.with_nanosecs();
 
-        assert_eq!(without, &[7, 232, 2, 25, 10, 10, 7]);
-        assert_eq!(hex::encode(&without), "07e802190a0a07",);
-        assert_eq!(with, &[6, 6, 173, 200, 7, 232, 2, 25, 10, 10, 7]);
-        assert_eq!(hex::encode(&with), "0606adc807e802190a0a07",);
+        assert_eq!(without, &[7, 232, 10, 10, 7, 25, 2]);
+        assert_eq!(hex::encode(&without), "07e80a0a071902",);
+        assert_eq!(with, &[6, 6, 173, 200, 7, 232, 10, 10, 7, 25, 2]);
+        assert_eq!(hex::encode(&with), "0606adc807e80a0a071902",);
 
-        assert_eq!(data.oneway(&without.clone()), &[0, 0, 0, 0, 222, 37]);
-        assert_eq!(hex::encode(&data.oneway(&without)), "00000000de25",);
+        assert_eq!(data.oneway(&without.clone()), &[0, 0, 0, 0, 15, 24]);
+        assert_eq!(hex::encode(&data.oneway(&without)), "000000000f18",);
 
-        assert_eq!(data.oneway(&with.clone()), &[0, 0, 65, 250, 124, 32]);
-        assert_eq!(hex::encode(&data.oneway(&with)), "000041fa7c20",);
+        assert_eq!(data.oneway(&with.clone()), &[0, 0, 12, 202, 173, 21]);
+        assert_eq!(hex::encode(&data.oneway(&with)), "00000ccaad15",);
     }
 
     #[test]

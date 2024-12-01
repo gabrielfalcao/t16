@@ -11,13 +11,10 @@
 // '    "*88888888*      88888      "88&   888"
 //         ^"***"`    '**%%%%%%**     ""==*""
 
-use chrono::Utc;
-use crate::Data;
-use hex;
-use crate::xp;
+use crate::{xp, Data};
 
 pub fn generate(nanoseconds: bool, oneway: bool) -> String {
-    let now = Data::from_datetime(Utc::now());
+    let now = Data::now();
 
     let output = if nanoseconds {
         now.with_nanosecs()

@@ -11,22 +11,8 @@
 // '    "*88888888*      88888      "88&   888"
 //         ^"***"`    '**%%%%%%**     ""==*""
 
-use clap::Parser;
+use t16::{Dispatch, Generate};
 
-#[derive(Parser, Debug)]
-pub struct Parse {
-    #[arg()]
-    pub parse_data: String,
-
-    #[arg(short, long)]
-    pub oneway: bool,
-}
-
-#[derive(Parser, Debug)]
-pub struct Generate {
-    #[arg(short, long)]
-    pub oneway: bool,
-
-    #[arg(short, long)]
-    pub nanoseconds: bool,
+fn main() {
+    Generate::dispatch();
 }

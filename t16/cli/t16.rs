@@ -10,10 +10,8 @@
 //  !"*8888888n..  :     88888     ?888E   8888"
 // '    "*88888888*      88888      "88&   888"
 //         ^"***"`    '**%%%%%%**     ""==*""
-
 use clap::{Parser, Subcommand};
-use t16::{generate, parse};
-use t16::{Generate, Parse};
+use t16::{Generate, Parse, Dispatch};
 
 #[derive(Parser, Debug)]
 #[command(version, about)]
@@ -30,14 +28,7 @@ pub(crate) enum Befehl {
 
 fn main() {
     match Cli::parse().befehl {
-        Befehl::G(Generate {
-            nanoseconds,
-            oneway,
-        }) => {
-            println!("{}", generate(nanoseconds, oneway));
-        }
-        Befehl::P(Parse { parse_data, oneway }) => {
-            println!("{:#?}", parse(&parse_data, oneway).to_chrono());
-        }
+        Befehl::G(ξ) => ξ.cli(),
+        Befehl::P(λ) => λ.cli(),
     }
 }
