@@ -13,6 +13,10 @@
 
 use chrono::{DateTime, NaiveDate, NaiveDateTime, NaiveTime, Utc};
 use serde::{Deserialize, Serialize};
+use std::cmp::Eq;
+use std::cmp::Ord;
+use std::ops::Rem;
+use std::ops::Sub;
 
 #[derive(Clone, Copy, Serialize, Deserialize, PartialEq, PartialOrd, Ord, Eq, Hash)]
 pub struct Data {
@@ -41,17 +45,24 @@ impl Data {
     }
     pub fn to_chrono(&self) -> DateTime<Utc> {
         NaiveDateTime::new(
-            NaiveDate::from_ymd_opt(self.yhre.into(), self.mnat.into(), self.tag.into()).unwrap(),
+            NaiveDate::from_ymd_opt(
+                modmax(self.yhre.into(), 9999)
+                    .try_into()
+                    .expect(&format!("{} into i32", self.yhre)),
+                modmax(self.mnat.into(), 12),
+                modmax(self.tag.into(), 31),
+            )
+            .expect("naive date"),
             NaiveTime::from_hms_nano_opt(
-                self.stun.into(),
-                self.min.into(),
-                self.sec.into(),
-                self.nano.into(),
+                modmax(self.stun.into(), 60),
+                modmax(self.min.into(), 60),
+                modmax(self.sec.into(), 60),
+                modmax(self.nano.into(), 999999999),
             )
             .or(NaiveTime::from_hms_opt(
-                self.stun.into(),
-                self.min.into(),
-                self.sec.into(),
+                modmax(self.stun.into(), 60),
+                modmax(self.min.into(), 60),
+                modmax(self.sec.into(), 60),
             ))
             .unwrap_or_default(),
         )
@@ -185,6 +196,25 @@ impl Data {
     }
 }
 
+pub fn modmax<T: Rem<Output = T> + Sub + Ord + Eq + PartialOrd<u32> + Into<T>>(r: T, m: T) -> T {
+    if r <= m {
+        r
+    } else if r > m {
+        r % m
+    } else {
+        m
+    }
+}
+
+#[test]
+fn test_modmax() {
+    assert_eq!(modmax(41, 33), 8);
+    assert_eq!(modmax(33, 33), 33);
+    assert_eq!(modmax(0, 33), 0);
+    assert_eq!(modmax(33, 41), 33);
+    assert_eq!(modmax(dbg!(2024), dbg!(9999)), 2024);
+}
+
 #[cfg(test)]
 mod data_tests {
     use crate::data::Data;
@@ -238,5 +268,21 @@ mod data_tests {
         assert_eq!(data.oneway(&without), [0, 0, 0, 0, 222, 37]);
 
         assert_eq!(data.oneway(&with), [0, 0, 0, 33, 154, 160]);
+    }
+    #[test]
+    fn test_data_from_max() {
+        let data = Data {
+            mnat: u8::MAX,
+            min: u8::MAX,
+            sec: u8::MAX,
+            stun: u8::MAX,
+            tag: u8::MAX,
+            yhre: u16::MAX,
+            nano: u32::MAX,
+        };
+        assert_eq!(
+            data.to_chrono().to_rfc2822(),
+            "Fri, 7 Mar 5541 15:15:15 +0000"
+        );
     }
 }
