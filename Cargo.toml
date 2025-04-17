@@ -1,6 +1,7 @@
 [package]
 name = "t16"
 version = "1.0.0"
+description = "encode/decode date and time in hexadecimal"
 edition = "2021"
 default-run = "t16"
 

@@ -59,7 +59,7 @@ impl Data {
         let tag: u8 = chrono.format("%d").to_string().parse().unwrap();
         let mnat: u8 = chrono.format("%m").to_string().parse().unwrap();
         let yhre: u16 = chrono.format("%Y").to_string().parse().unwrap();
-        let stun: u8 = chrono.format("%H").to_string().parse().unwrap(); // HALLÖ SCOTTY (und SIEMENS - vieleicht ?!?!)
+        let stun: u8 = chrono.format("%H").to_string().parse().unwrap();
         let min: u8 = chrono.format("%M").to_string().parse().unwrap();
         let sec: u8 = chrono.format("%S").to_string().parse().unwrap();
         let nano: u32 = chrono.format("%f").to_string().parse().unwrap();
