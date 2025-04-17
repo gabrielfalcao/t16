@@ -1,6 +1,6 @@
 # t16 - hexadecimal timestamp tool
 
-Generate/Parse the current (UTC) date and time to and from hexadecimal format
+generate (and parse) unique hexadecimal timestamps
 
 ## INSTALL
 
@@ -11,5 +11,5 @@ cargo install t16
 ## USAGE
 
 ```sh
-t16g
+t16 p $(t16 g)
 ```
